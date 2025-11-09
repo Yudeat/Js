@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 id="res"></h2>
+    <script>
+const input =prompt("enter three numbers sep by spaces")
+
+const [a,b,c]=input.split(" ").map(Number);
+
+const sum = a+b+c;
+const p=a*b*c;
+const avg=sum/3
+   
+
+    document.body.innerHTML =`
+    sum:${sum }
+    product:${p }
+    avg:${avg }`
+ </script>
+</body>
+</html>

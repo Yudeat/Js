@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Probability</title>
+</head>
+<body>
+    <h1 id="jj"></h1>
+    <script>
+        const num = Number(prompt('Enter the number of dice:'));
+        const sum = Number(prompt('What is the desired sum?'));
+
+        const tr = 10000;
+        let succ = 0;
+
+        for (let i = 0; i < tr; i++) {
+            let suu = 0;
+            for (let j = 0; j < num; j++) {
+                suu += Math.floor(Math.random() * 6) + 1;
+            }
+            if (suu === sum) {
+                succ++;
+            }
+        }
+
+        const probability = (succ / tr) * 100;
+
+        document.getElementById('jj').textContent =
+            `Probability to get sum ${sum} with ${num} dice is ${probability.toFixed(2)}%`;
+    </script>
+</body>
+</html>

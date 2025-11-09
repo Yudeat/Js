@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S</title>
+</head>
+<body>
+    <h1 id="hh"></h1>
+    <script>
+        let r = "";
+        const s = confirm('Should I calculate the square root?');
+
+        if (s) {
+            const n = Number(prompt('Enter a number:'));
+
+            if (n < 0) {
+                r = 'The square root of a negative number is not defined.';
+            } else {
+                const sq = Math.sqrt(n);
+                r = `The square root of ${n} is ${sq}.`;
+            }
+        } else {
+            r = 'The square root is not calculated.';
+        }
+
+        document.getElementById('hh').textContent = r;
+    </script>
+</body>
+</html>
