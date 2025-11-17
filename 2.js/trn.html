@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Program</title>
+</head>
+<body>
+    <script>
+        const cc = Number(prompt('How many candidates?'));
+
+        let input = prompt("Names of candidates separated by commas:");
+        let nameList = input.split(",").map(n => n.trim());
+
+        let candidates = nameList.map(n => ({
+            name: n,
+            votes: 0
+        }));
+
+        const voters = Number(prompt("How many voters?"));
+
+        for (let i = 0; i < voters; i++) {
+            let vote = prompt(`Voter ${i + 1}, who do you vote for? (leave empty for empty vote)`);
+
+            if (vote === "") continue; 
+
+            let candidate = candidates.find(c => c.name === vote);
+            if (candidate) {
+                candidate.votes++;
+            }
+        }
+
+        candidates.sort((a, b) => b.votes - a.votes);
+
+        console.log(`The winner is ${candidates[0].name} with ${candidates[0].votes} votes.`);
+
+        console.log("results:");
+        candidates.forEach(c => {
+            console.log(`${c.name}: ${c.votes} votes`);
+        });
+    </script>
+</body>
+</html>

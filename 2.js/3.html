@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="dogs"></ul>
+
+<script>
+  let input = prompt("Enter 6 dog names separated by commas:");
+
+  let dogs = input.split(",").map(d => d.trim());
+
+  dogs.sort().reverse();
+
+  let ul = document.getElementById("dogs");
+
+  dogs.forEach(d => {
+    let li = document.createElement("li");
+    li.textContent = d;
+    ul.appendChild(li);
+  });
+</script>
+
+</body>
+</html>
