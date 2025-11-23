@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <form id="tv-form">
+  <input id="tv-query" type="text">
+  <input type="submit" value="Search">
+</form>
+
+<div id="results"></div>
+
+<script>
+    const form= document.getElementById('tv-form')
+    const results= document.getElementById('results')
+
+    form.addEventListener("submit",async(e)=>{
+e.preventDefault();
+
+const value = document.getElementById('tv-query').value.trim();
+const url = `https://api.tvmaze.com/search/shows?q=${value}`;
+const response= await fetch(url);
+const data=await response.json();
+
+results.innerHTML="";
+
+data.forEach(item=>{
+    const show = item.show
+    const imageUrl = show.image?.medium 
+    ? show.image.medium 
+    : "https://placehold.co/210x295?text=Not%20Found";
+
+    const article = document.createElement('article')
+
+    article.innerHTML=`
+    <h2>${show.name}</h2>
+    <a href ="${show.url} target="_blank" alt="${show.name}">${show.name}</a>
+    <br><br>
+<img src="${imageUrl}" alt="${show.name}">
+      <div>${show.summary}</div
+    `;
+    
+results.appendChild(article)
+}
+)
+
+    })
+
+
+</script>
+</body>
+</html>

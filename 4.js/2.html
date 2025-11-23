@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="tv-form">
+  <input id="tv-query" type="text">
+  <input type="submit" value="Search">
+</form>
+
+<script>
+document.getElementById('tv-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const value = document.getElementById('tv-query').value.trim();
+  const url = `https://api.tvmaze.com/search/shows?q=${value}`;
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  console.log(data); 
+});
+</script>
+
+</body>
+</html>

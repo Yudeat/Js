@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="joke-form">
+  <input id="joke-query" type="text">
+  <input type="submit" value="Search">
+</form>
+
+<div id="joke-results"></div>
+<script>
+const jokeForm = document.getElementById('joke-form');
+const jokeResults = document.getElementById('joke-results');
+
+jokeForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const query = document.getElementById('joke-query').value.trim();
+  const url = `https://api.chucknorris.io/jokes/search?query=${query}`;
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  jokeResults.innerHTML = ''; 
+
+  data.result.forEach(joke => {
+    const article = document.createElement('article');
+    article.innerHTML = `<p>${joke.value}</p>`;
+    jokeResults.appendChild(article);
+  });
+});
+</script>
+
+
+</body>
+</html>
